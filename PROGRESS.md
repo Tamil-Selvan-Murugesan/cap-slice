@@ -2,11 +2,20 @@
 
 Living status for `cap-slice`. Update at the end of every session. Stable rules and facts are in [`AGENTS.md`](AGENTS.md).
 
-**Last updated:** 2026-09-23
+**Last updated:** 2026-10-02
 
 ## Current status
 
-**Phase:** research complete for the 5-company pilot; all findable documents downloaded (228 of 267). **Awaiting discussion** of the open questions below before any discovery/crawler build work.
+**Phase:** inventory/completeness research. The matrix records 228 successful downloads from 259 URL candidates, plus eight missing-document placeholders. This is historical retrieval success, not evidence that all findable documents were downloaded. This checkout has no pilot PDFs to revalidate locally. No discovery/crawler build decision has been made.
+
+## Latest findings — 2026-10-02
+
+- Added [document inventory feasibility research](docs/document-inventory-feasibility.md), covering all five categories and companies, official source routes, observed candidate counts, difficulty and the proposed coverage calculation.
+- E2E's issuer pages list 25 shareholding entries, nine annual reports and 26 results entries (including a pre-IPO year-end entry). Esconet lists eight shareholding entries. The catalog has zero shareholding downloads: these are discovery gaps, not evidence of unavailability.
+- Directly fetched E2E's June 2026 shareholding sample: HTTP 200, application/pdf, 391,584 bytes, PDF signature confirmed. Kept only in temporary storage; no matrix/download-status changes. Full content validation remains outstanding.
+- Annual reports are the easiest inventory starting point; historical transcripts have the greatest completeness uncertainty. APAR/Hero interactive archives and C2C unresolved pages prevent exhaustive historical totals at present.
+- Next: reconcile E2E's five issuer inventories against actual files, then Esconet; establish a denominator or an explicit unresolved status for every company/category. Separate known-URL retrieval success, observed-inventory acquisition coverage and expected-period coverage.
+- Decision: retain research-only, low-volume scope. Visible archive candidate counts must not be represented as exhaustive historical inventories or validated downloads.
 
 ## Done
 
@@ -22,7 +31,7 @@ Living status for `cap-slice`. Update at the end of every session. Stable rules 
 
 | Gap | Affects | Status |
 |---|---|---|
-| Official filed shareholding-pattern PDF not discoverable | All 5 companies | Open — only derived % from Screener |
+| Shareholding inventory absent from catalog | All 5 companies | Partially resolved 2026-10-02: E2E and Esconet issuer lists found; E2E PDF sample fetched. Complete inventories/acquisition remain open |
 | Periodic-results PDF not isolated | APAR, Hero MotoCorp (and E2E partially) | Open |
 | ~~224 of 267 URLs not individually verified~~ | Matrix | Closed 2026-09-23 — every URL now fetched by the downloader |
 | Hero MotoCorp pre-2022 concalls on company site | 18 rows | `blocked` (403) — confirmed again by downloader |
@@ -31,14 +40,14 @@ Living status for `cap-slice`. Update at the end of every session. Stable rules 
 ## Open questions (for discussion)
 
 1. Keep Screener.in as the discovery dependency, or build a primary-source discovery path (e.g. browser automation against NSE/BSE filing search)?
-2. Accept "derived data only" for shareholding pattern, or find a dedicated discovery path?
+2. Reconcile primary-source shareholding archives and decide how to retain official structured filings alongside PDFs; derived percentages are not the only available route.
 3. At what volume does NSE Data & Analytics' paid route make more sense than the workaround? (3–4k companies × 10 years ≈ 150k–250k docs.)
 4. How to discover periodic results for large mainboard companies, given pattern-matching didn't isolate them?
 
 ## Next steps
 
-1. Discuss the open questions above.
-2. Re-discover the 13 wrong URLs (see Open gaps).
+1. Complete the bounded inventory reconciliation described in the latest findings before claiming collection completeness.
+2. Re-discover the 13 wrong URLs (see Open gaps) and validate candidate contents, not just HTTP success.
 3. ~~Commit the downloader, matrix update, and docs~~ — done 2026-09-23 (`dee24b8`).
 
 ## Decision log

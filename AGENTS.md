@@ -40,7 +40,7 @@ Tooling: Python 3.12, `uv` for env/deps (`uv run`, `uv add`).
 |---|---|---|---|
 | Esconet Technologies | ESCONET | NSE SME | Public ltd from Aug 2023; ARs from FY2023-24 |
 | E2E Networks | E2E | Mainboard | IPO 2018 |
-| C2C Advanced Systems | C2C | NSE SME | FY2025-26 only |
+| C2C Advanced Systems | C2C | NSE SME | Catalog includes FY2024-25 and FY2025-26 annual reports |
 | APAR Industries | APARINDS | Mainboard | ARs back to 2012 |
 | Hero MotoCorp | HEROMOTOCO | Mainboard | ARs back to FY2011-12 |
 
@@ -67,10 +67,11 @@ Filenames embed internal IDs/timestamps — **they can't be derived, only discov
 
 **SME vs mainboard is a fork, not a filter:** SME companies file half-yearly (not quarterly) and use the `SME_AR_` annual-report prefix.
 
-**Known gaps:**
-- Official filed shareholding-pattern PDF (Reg-31) not found for any pilot company — Screener only has derived percentages.
-- Periodic-results PDFs couldn't be isolated for large mainboard companies (APAR, Hero) among surrounding filings.
-- Company-owned IR sites 403 — not a usable fallback.
+**Inventory caveats (updated 2026-10-02):**
+- Issuer sites are a viable discovery source: E2E and Esconet expose shareholding archives, and an E2E shareholding PDF was fetched successfully. Access failures are host/path/time-specific, not a rule covering all IR sites.
+- Results and shareholding gaps in the pilot catalog do not establish document unavailability. Official exchange shareholding records can also use structured formats such as XBRL.
+- A successful fetch of a known URL is not proof of category correctness or historical completeness. Count source inventory, content-validated acquisitions and expected reporting periods separately; unresolved denominators remain unknown.
+- See [inventory feasibility research](docs/document-inventory-feasibility.md) for dated evidence and source limitations; remaining work is tracked in `PROGRESS.md`.
 
 ## Rules
 
